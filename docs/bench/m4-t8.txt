@@ -1,0 +1,6 @@
+Benchmark                                         Mode  Cnt    Score   Error  Units
+HitPathBenchmark.agreecacheOverCaffeine           avgt   10   10.379 ± 0.403  ns/op
+HitPathBenchmark.agreecacheOverCaffeineWithLease  avgt   10  326.048 ± 2.747  ns/op
+HitPathBenchmark.rawCaffeine                      avgt   10    3.211 ± 0.035  ns/op
+HitPathBenchmark.rawConcurrentHashMap             avgt   10    2.085 ± 0.023  ns/op
+PendingBenchmark.agreecacheAgreementPending       avgt   10  450.658 ± 6.196  ns/op
