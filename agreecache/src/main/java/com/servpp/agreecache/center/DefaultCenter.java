@@ -302,7 +302,8 @@ public class DefaultCenter implements ICenter, ILogable {
 
     private void deliver(Cycle c, String name, IVirtualClient proxy) {
         try {
-            proxy.prepareDirty(c.key, c.fromEpoch).whenComplete((v, ex) -> {
+            // Transport futures may complete on an I/O thread. Store operations can block on that same thread.
+            proxy.prepareDirty(c.key, c.fromEpoch).whenCompleteAsync((v, ex) -> {
                 if (ex != null) {
                     getLogger().debug("prepareDirty {} to {} failed: {}", c.key, name, ex.toString());
                     return;
@@ -311,7 +312,7 @@ public class DefaultCenter implements ICenter, ILogable {
                     store.ack(c.key, c.id, name);
                     tryFlip(c, false);
                 }
-            });
+            }, sender);
         } catch (Throwable t) {
             getLogger().debug("prepareDirty {} to {} threw: {}", c.key, name, t.toString());
         }
