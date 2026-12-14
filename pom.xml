@@ -6,7 +6,7 @@
 
     <groupId>com.servpp</groupId>
     <artifactId>agreecache-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0-spp-agreed-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>agreecache-parent</name>
     <description>Agreement-based cache invalidation: a cluster-wide consistent switch of cached versions.</description>

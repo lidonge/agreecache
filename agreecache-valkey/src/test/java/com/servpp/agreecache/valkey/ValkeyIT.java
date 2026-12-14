@@ -4,6 +4,7 @@ import com.servpp.agreecache.api.*;
 import com.servpp.agreecache.center.*;
 import com.servpp.agreecache.client.*;
 import io.lettuce.core.RedisClient;
+import io.lettuce.core.resource.DefaultClientResources;
 import org.junit.jupiter.api.*;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.junit.jupiter.Container;
@@ -27,17 +28,21 @@ class ValkeyIT {
     static final GenericContainer<?> VALKEY = new GenericContainer<>(DockerImageName.parse("valkey/valkey:8")).withExposedPorts(6379);
 
     static RedisClient redis;
+    static DefaultClientResources resources;
     String ns;
     ValkeyPhysicalCenter store;
 
     @BeforeAll
     static void connect() {
-        redis = RedisClient.create("redis://" + VALKEY.getHost() + ":" + VALKEY.getMappedPort(6379));
+        // The store and ACK subscription share an event loop when the pool has two threads.
+        resources = DefaultClientResources.builder().ioThreadPoolSize(2).build();
+        redis = RedisClient.create(resources, "redis://" + VALKEY.getHost() + ":" + VALKEY.getMappedPort(6379));
     }
 
     @AfterAll
     static void shutdown() {
         redis.shutdown();
+        resources.shutdown();
     }
 
     @BeforeEach
